@@ -310,3 +310,6 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
   )
 }
 
+export function generateStaticParams() {
+  return [{ id: "creer-une-campagne-email-avec-20-d-ouverture" }, { id: "dca-sur-bitcoin-pendant-30-jours" }, { id: "flipper-5-produits-sur-leboncoin" }, { id: "gagner-1000-en-30-jours-avec-l-affiliation" }, { id: "lancer-un-store-shopify-en-15-jours" }, { id: "vendre-des-templates-figma" }]
+}

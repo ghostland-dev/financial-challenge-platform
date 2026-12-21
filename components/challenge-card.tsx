@@ -16,6 +16,14 @@ interface ChallengeCardProps {
   recommended?: boolean
 }
 
+const slugify = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+
 export function ChallengeCard({
   title,
   category,
@@ -80,7 +88,7 @@ export function ChallengeCard({
       </CardContent>
       <CardFooter className="p-4 pt-0">
         <Link
-          href={`/dashboard/challenges/${encodeURIComponent(title.toLowerCase().replace(/ /g, "-"))}`}
+          href={`/dashboard/challenges/${slugify(title)}`}
           className="w-full"
         >
           <Button
